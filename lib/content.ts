@@ -3,6 +3,7 @@ export const categories = [
   { title: 'Daily Labour', number: '02', icon: 'tools', intro: 'Extra hands for a busy day, a big move or a site job.', items: ['General helpers', 'Loading & unloading', 'Construction helpers', 'Mason helpers', 'Painting helpers'], message: 'Hi ONECREW, I need daily labour.' },
   { title: 'Skilled Workforce', number: '03', icon: 'bolt', intro: 'Find skilled support for specialist work and repairs.', items: ['Electricians', 'Plumbers', 'Carpenters', 'AC technicians', 'Welders'], message: 'Hi ONECREW, I need a skilled worker.' },
   { title: 'Business Support', number: '04', icon: 'briefcase', intro: 'Flexible people support for businesses of every size.', items: ['Office assistants', 'Warehouse workers', 'Event staff', 'Delivery helpers', 'Temporary workforce'], message: 'Hi ONECREW, I need workforce support for my business.' },
+  { title: 'Camera & Media', number: '05', icon: 'camera', intro: 'Professional production support for visual stories, events and media projects.', items: ['Photography', 'Videography', 'Drone services', 'Camera crew', 'Video editing', 'Equipment rental', 'Studio services', 'Animation VFX', 'CFX'], message: 'Hi ONECREW, I need camera and media services.' },
 ];
 
 export const faqs = [
