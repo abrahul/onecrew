@@ -13,6 +13,7 @@ export const business = {
   hours: process.env.NEXT_PUBLIC_BUSINESS_HOURS ?? 'Monday – Saturday, 8:00 AM – 8:00 PM',
   timeZone: process.env.NEXT_PUBLIC_TIME_ZONE ?? 'Asia/Kolkata',
   siteUrl: 'https://onecrew-tau.vercel.app',
+  instagramUrl: 'https://www.instagram.com/one_crew_studio?utm_source=qr&dmpr=YTVnem96ZmhkOHlz',
 };
 
 export function whatsappUrl(message = "Hi ONECREW, I'd like to book a worker.") {
