@@ -1,0 +1,7 @@
+.intro-video-section{padding:76px 0;background:#f7f9fc}
+.intro-video-grid{display:grid;grid-template-columns:.72fr 1.28fr;gap:62px;align-items:center}
+.intro-video-copy h2{margin:14px 0 17px;color:var(--navy);font-size:clamp(34px,4vw,51px);line-height:1.08;letter-spacing:-.055em}
+.intro-video-copy p{max-width:390px;color:var(--muted);font-size:14px;line-height:1.85}
+.intro-video-frame{overflow:hidden;border-radius:12px;background:#0d1728;box-shadow:0 20px 50px #14274620}
+.intro-video-frame video{display:block;width:100%;max-height:520px;object-fit:cover}
+@media(max-width:820px){.intro-video-grid{grid-template-columns:1fr;gap:28px}.intro-video-copy p{max-width:none}}

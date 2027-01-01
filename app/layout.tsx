@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import './globals.css';
+import './intro-video.css';
 import './operations.css';
 import './mobile.css';
 import './refresh.css';
