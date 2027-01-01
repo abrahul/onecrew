@@ -10,7 +10,7 @@ const experienceOptions = Array.from({ length: 21 }, (_, years) => ({
   label: years === 0 ? 'Fresher / no experience' : years === 1 ? '1 year' : years === 20 ? '20+ years' : `${years} years`,
 }));
 
-const uploadFields = ['drivingLicenseFront', 'drivingLicenseBack', 'aadhaar', 'profilePhoto'] as const;
+const uploadFields = ['aadhaarFront', 'aadhaarBack', 'profilePhoto'] as const;
 const safeCombinedUploadBytes = Math.floor(3.8 * 1024 * 1024);
 
 const imageAsJpeg = (canvas: HTMLCanvasElement, quality: number) => new Promise<Blob>((resolve, reject) => {
@@ -137,9 +137,8 @@ export function CareerForm() {
       {profession === 'Other' && field('Other profession *', 'otherProfession', { required: true, maxLength: 80, placeholder: 'Enter your profession' })}
       <label className="form-field">Experience *<select name="experience" required defaultValue=""><option value="" disabled>Select experience</option>{experienceOptions.map(option => <option key={option.value} value={option.value}>{option.label}</option>)}</select></label>
       {field('Preferred work location *', 'preferredArea', { required: true, maxLength: 160, autoComplete: 'address-level2', placeholder: 'City, district or area' })}
-      <label className="form-field upload-field">Driving licence — front (optional)<input type="file" name="drivingLicenseFront" accept="image/jpeg,image/png,image/webp,application/pdf" /><small>JPG, PNG, WebP or PDF.</small></label>
-      <label className="form-field upload-field">Driving licence — back (optional)<input type="file" name="drivingLicenseBack" accept="image/jpeg,image/png,image/webp,application/pdf" /><small>JPG, PNG, WebP or PDF.</small></label>
-      <label className="form-field upload-field">Aadhaar card *<input type="file" name="aadhaar" required accept="image/jpeg,image/png,image/webp,application/pdf" /><small>JPG, PNG, WebP or PDF.</small></label>
+      <label className="form-field upload-field">Aadhaar card — front *<input type="file" name="aadhaarFront" required accept="image/jpeg,image/png,image/webp,application/pdf" /><small>JPG, PNG, WebP or PDF.</small></label>
+      <label className="form-field upload-field">Aadhaar card — back *<input type="file" name="aadhaarBack" required accept="image/jpeg,image/png,image/webp,application/pdf" /><small>JPG, PNG, WebP or PDF.</small></label>
       <label className="form-field upload-field full-field">Photo *<input type="file" name="profilePhoto" required accept="image/jpeg,image/png,image/webp" /><small>JPG, PNG or WebP. Large images are compressed automatically. PDFs must fit within the 4 MB combined limit.</small></label>
     </div>
     {error && <p className="form-error" role="alert">{error}</p>}

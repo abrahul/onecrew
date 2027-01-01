@@ -44,25 +44,23 @@ export async function POST(request: NextRequest) {
   const preferredArea = text(form, 'preferredArea', 160);
   const experience = text(form, 'experience', 3);
   const years = Number(experience);
-  const drivingLicenseFront = uploadedFile(form, 'drivingLicenseFront') || uploadedFile(form, 'drivingLicense');
-  const drivingLicenseBack = uploadedFile(form, 'drivingLicenseBack');
-  const aadhaar = uploadedFile(form, 'aadhaar');
+  const aadhaarFront = uploadedFile(form, 'aadhaarFront');
+  const aadhaarBack = uploadedFile(form, 'aadhaarBack');
   const profilePhoto = uploadedFile(form, 'profilePhoto');
 
-  if (!fullName || phone.length < 8 || !experience || !profession || !primarySkill || !preferredArea || !aadhaar || !profilePhoto) return badRequest('Complete all required fields with a valid phone number before submitting.');
+  if (!fullName || phone.length < 8 || !experience || !profession || !primarySkill || !preferredArea || !aadhaarFront || !aadhaarBack || !profilePhoto) return badRequest('Complete all required fields with a valid phone number before submitting.');
   if (!PROFESSIONS.has(profession)) return badRequest('Select a valid profession.');
   if (!Number.isInteger(years) || years < 0 || years > 60) return badRequest('Enter valid experience between 0 and 60 years.');
   if (!profilePhoto.type.startsWith('image/')) return badRequest('Photo must be a JPG, PNG or WebP image.');
-  const documents = [drivingLicenseFront, drivingLicenseBack, aadhaar].filter((file): file is File => Boolean(file));
-  if (documents.some(file => !file.type.startsWith('image/') && file.type !== 'application/pdf')) return badRequest('Driving licence and Aadhaar files must be images or PDFs.');
+  const documents = [aadhaarFront, aadhaarBack];
+  if (documents.some(file => !file.type.startsWith('image/') && file.type !== 'application/pdf')) return badRequest('Aadhaar files must be images or PDFs.');
   const combinedUploadBytes = documents.reduce((total, file) => total + file.size, profilePhoto.size);
   if (combinedUploadBytes > MAX_UPLOAD_BYTES) return NextResponse.json({ error: 'Keep all uploaded files under 4 MB combined.' }, { status: 413 });
 
   const saved: Array<{ originalName: string; storageName: string; mimeType: string; size: number; kind: string }> = [];
   try {
-    if (drivingLicenseFront) saved.push({ ...await savePrivateFile(drivingLicenseFront, 'document'), kind: 'DRIVING_LICENSE_FRONT' });
-    if (drivingLicenseBack) saved.push({ ...await savePrivateFile(drivingLicenseBack, 'document'), kind: 'DRIVING_LICENSE_BACK' });
-    saved.push({ ...await savePrivateFile(aadhaar, 'document'), kind: 'AADHAAR' });
+    saved.push({ ...await savePrivateFile(aadhaarFront, 'document'), kind: 'AADHAAR_FRONT' });
+    saved.push({ ...await savePrivateFile(aadhaarBack, 'document'), kind: 'AADHAAR_BACK' });
     saved.push({ ...await savePrivateFile(profilePhoto, 'profile'), kind: 'PROFILE_PHOTO' });
     let application;
     try {
